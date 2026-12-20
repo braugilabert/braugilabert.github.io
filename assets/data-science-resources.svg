@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" aria-labelledby="title">
+  <title id="title">Colección de recursos de ciencia de datos</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#182642"/>
+      <stop offset="1" stop-color="#31537a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="420" rx="26" fill="url(#bg)"/>
+  <circle cx="682" cy="82" r="125" fill="#547db4" opacity=".16"/>
+  <circle cx="112" cy="378" r="150" fill="#5ed1c1" opacity=".1"/>
+  <text x="58" y="78" fill="#f3f6ff" font-family="system-ui,sans-serif" font-size="29" font-weight="700">Data Science</text>
+  <text x="58" y="106" fill="#b9c9e6" font-family="system-ui,sans-serif" font-size="15">APUNTES · HERRAMIENTAS · APRENDIZAJE</text>
+  <g transform="translate(58 145)">
+    <rect width="205" height="210" rx="16" fill="#263a5d" stroke="#4b6388" stroke-width="2"/>
+    <rect x="18" y="22" width="169" height="11" rx="5" fill="#77a2ff"/>
+    <path d="M34 68h132M34 91h112M34 114h127" stroke="#7f93b5" stroke-width="7" stroke-linecap="round"/>
+    <rect x="34" y="145" width="42" height="38" rx="7" fill="#51c8b7"/>
+    <rect x="84" y="132" width="42" height="51" rx="7" fill="#7a9cf0"/>
+    <rect x="134" y="118" width="32" height="65" rx="7" fill="#f2b66e"/>
+    <text x="28" y="200" fill="#dce6fa" font-family="system-ui,sans-serif" font-size="13" font-weight="600">VISUALIZACIÓN</text>
+  </g>
+  <g transform="translate(298 145)">
+    <rect width="205" height="210" rx="16" fill="#263a5d" stroke="#4b6388" stroke-width="2"/>
+    <circle cx="101" cy="87" r="51" fill="none" stroke="#40597d" stroke-width="13"/>
+    <path d="M101 36a51 51 0 0 1 43 24" fill="none" stroke="#51c8b7" stroke-width="13" stroke-linecap="round"/>
+    <path d="m70 92 20 20 47-49" fill="none" stroke="#d7f6ef" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="26" y="174" fill="#dce6fa" font-family="system-ui,sans-serif" font-size="13" font-weight="600">MACHINE LEARNING</text>
+    <text x="42" y="193" fill="#9fb4d7" font-family="system-ui,sans-serif" font-size="12">modelos y algoritmos</text>
+  </g>
+  <g transform="translate(538 145)">
+    <rect width="205" height="210" rx="16" fill="#263a5d" stroke="#4b6388" stroke-width="2"/>
+    <path d="M48 53h108v87H48z" fill="#1b2b48" stroke="#7189ad" stroke-width="3" rx="8"/>
+    <path d="m63 119 23-26 20 14 34-36" fill="none" stroke="#77a2ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="86" cy="93" r="4" fill="#51c8b7"/><circle cx="106" cy="107" r="4" fill="#51c8b7"/><circle cx="140" cy="71" r="4" fill="#51c8b7"/>
+    <path d="M79 158h44m-35-18v18m26-18v18" stroke="#a9bddf" stroke-width="4" stroke-linecap="round"/>
+    <text x="43" y="193" fill="#dce6fa" font-family="system-ui,sans-serif" font-size="13" font-weight="600">DATOS Y PROYECTOS</text>
+  </g>
+</svg>
