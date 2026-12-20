@@ -1,4 +1,4 @@
-const CACHE_NAME = 'braugilabert-projects-v3';
+const CACHE_NAME = 'braugilabert-projects-v4';
 const APP_FILES = [
   './',
   './index.html',

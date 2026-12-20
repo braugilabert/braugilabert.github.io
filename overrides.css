@@ -138,3 +138,32 @@
 .l2s-dialog-continue{margin-top:8px}
 @media(max-width:900px){.l2s-products{grid-template-columns:repeat(3,minmax(0,1fr))}.l2s-header{padding:0 5%}.l2s-catalog{padding-right:5%;padding-left:5%}}
 @media(max-width:650px){.l2s-announcement{font-size:.5rem}.l2s-header{height:auto;min-height:70px;flex-wrap:wrap;padding:13px 5%}.l2s-nav{order:3;width:100%;justify-content:center;gap:25px;padding-top:5px}.l2s-header-link{font-size:.65rem}.l2s-back{margin-top:15px}.l2s-hero{grid-template-columns:1fr;margin:0 5%}.l2s-hero-copy{padding:36px 8%}.l2s-hero h1{font-size:clamp(2.8rem,13vw,4.5rem)}.l2s-hero-art{min-height:255px}.l2s-bottle{transform:translate(-50%,-50%) scale(.78)}.l2s-hero-foot{margin-top:28px}.l2s-intro{padding:55px 6%}.l2s-catalog{padding:52px 5% 62px}.l2s-catalog-heading{align-items:flex-start}.l2s-catalog-heading h2{font-size:clamp(2.4rem,11vw,3.5rem)}.l2s-count{gap:5px}.l2s-count strong{font-size:2.1rem}.l2s-count span{font-size:.45rem}.l2s-section-tabs{gap:6px;margin-top:22px}.l2s-section-tab{padding:9px 10px;font-size:.62rem}.l2s-toolbar{align-items:stretch;flex-direction:column;gap:5px}.l2s-range-tabs{gap:16px}.l2s-range-tab{font-size:.65rem}.l2s-search{min-width:0;width:100%;border-bottom:1px solid #ddd5cd}.l2s-search input{padding:11px 0}.l2s-products{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.l2s-product-art{min-height:100px}.l2s-product-meta{padding:10px 9px 0;font-size:.48rem}.l2s-product-info{padding:7px 9px 12px}.l2s-product-info h3{font-size:1.08rem}.l2s-inspiration{font-size:.6rem}.l2s-family{font-size:.57rem}.l2s-closing{padding:58px 15px}}
+
+.intro-splash{position:fixed;inset:0;z-index:10000;overflow:hidden;background:linear-gradient(180deg,rgba(18,27,31,.18),rgba(17,26,32,.42)),url('assets/flota.png') center/cover no-repeat;color:#fff}
+.intro-splash[hidden]{display:none}
+.intro-active{overflow:hidden}
+.intro-github{position:absolute;z-index:2;top:max(22px,env(safe-area-inset-top));right:max(24px,env(safe-area-inset-right));display:flex;align-items:center;gap:10px;padding:8px 13px 8px 8px;border:1px solid rgba(255,255,255,.55);border-radius:50px;background:rgba(22,27,31,.55);backdrop-filter:blur(8px);color:#fff;text-decoration:none}
+.intro-github img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.8)}
+.intro-github strong,.intro-github small{display:block}
+.intro-github strong{font-size:.75rem;letter-spacing:.04em}
+.intro-github small{margin-top:2px;color:#e0e5e3;font-size:.65rem}
+.intro-copy{position:absolute;z-index:1;left:clamp(24px,7vw,100px);bottom:clamp(28px,8vh,80px);max-width:560px;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.intro-kicker{font-size:.7rem;font-weight:700;letter-spacing:.2em;color:#e8d2ae}
+.intro-copy p{margin:12px 0 0;font:500 clamp(2rem,4vw,3.6rem)/1.05 Georgia,serif}
+.intro-copy em{color:#f0d7ae;font-weight:400}
+.intro-ship{position:absolute;z-index:1;left:110%;top:112%;width:clamp(78px,11vw,144px);overflow:visible;transform:translate(-50%,-50%) rotate(-135deg);filter:drop-shadow(0 8px 8px rgba(12,21,24,.4));animation:ship-voyage 3.7s cubic-bezier(.34,.02,.43,.98) forwards}
+.ship-hull{fill:#4c3021;stroke:#ead3aa;stroke-width:2}
+.ship-deck{fill:#c29561;stroke:#f0dfc0;stroke-width:1.5}
+.ship-mast{stroke:#3b2b20;stroke-width:4;stroke-linecap:round}
+.ship-sail{fill:#f4ead7;stroke:#9b7854;stroke-width:1.5}
+.ship-sail-front{fill:#dfc89f}
+.ship-flag{fill:#a54235}
+.ship-waterline{fill:none;stroke:#ead3aa;stroke-width:2;stroke-linecap:round;opacity:.8}
+.ship-wake{fill:none;stroke:#e8e4d7;stroke-width:2.5;stroke-linecap:round;opacity:.85}
+.intro-skip{position:absolute;z-index:2;right:max(24px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));padding:10px 16px;border:1px solid rgba(255,255,255,.72);border-radius:30px;background:rgba(22,27,31,.48);color:#fff;font:600 .75rem Inter,system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(8px)}
+.intro-skip:hover{background:rgba(22,27,31,.8)}
+.intro-splash.is-leaving{pointer-events:none;animation:intro-fade .55s ease forwards}
+@keyframes ship-voyage{0%{left:110%;top:112%;opacity:0}9%{opacity:1}100%{left:-12%;top:-12%;opacity:1}}
+@keyframes intro-fade{to{opacity:0;visibility:hidden}}
+@media(max-width:600px){.intro-splash{background-position:45% center}.intro-github{top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));gap:7px;padding:6px 10px 6px 6px}.intro-github img{width:34px;height:34px}.intro-github strong{font-size:.68rem}.intro-github small{font-size:.58rem}.intro-copy{right:20px;bottom:clamp(70px,12vh,110px)}.intro-kicker{font-size:.57rem;letter-spacing:.15em}.intro-copy p{font-size:clamp(1.8rem,8vw,2.7rem)}.intro-ship{width:88px}.intro-skip{right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));font-size:.68rem}}
+@media(prefers-reduced-motion:reduce){.intro-ship{animation-duration:.01ms!important;animation-iteration-count:1!important}}

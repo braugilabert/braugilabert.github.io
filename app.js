@@ -369,3 +369,32 @@ if ('serviceWorker' in navigator) {
     });
   });
 }
+
+const introSplash = document.querySelector('#intro-splash');
+const introSkip = document.querySelector('#intro-skip');
+const appViews = document.querySelectorAll('body > main, body > footer');
+let introTimer;
+
+function dismissIntro() {
+  if (introSplash.hidden || introSplash.classList.contains('is-leaving')) return;
+  clearTimeout(introTimer);
+  introSplash.classList.add('is-leaving');
+  window.setTimeout(() => {
+    introSplash.hidden = true;
+    document.body.classList.remove('intro-active');
+    appViews.forEach(view => { view.inert = false; });
+  }, 560);
+}
+
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  introSplash.hidden = true;
+} else {
+  document.body.classList.add('intro-active');
+  appViews.forEach(view => { view.inert = true; });
+  introSkip.focus();
+  introSkip.addEventListener('click', dismissIntro);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !introSplash.hidden) dismissIntro();
+  });
+  introTimer = window.setTimeout(dismissIntro, 3850);
+}
