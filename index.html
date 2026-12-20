@@ -97,6 +97,92 @@
     </div>
   </main>
 
+  <main id="live2smell-page" class="live2smell-page" hidden>
+    <div class="l2s-announcement">UNA COLECCIÓN PARA CADA HISTORIA <span>·</span> LIVE 2 SMELL</div>
+    <header class="l2s-header">
+      <a class="l2s-brand" href="#l2s-inicio" aria-label="Live 2 Smell, inicio">
+        <span class="l2s-brand-mark">L<span>2</span>S</span>
+        <span>LIVE <i>2</i> SMELL<small>FRAGANCIAS</small></span>
+      </a>
+      <nav class="l2s-nav" aria-label="Navegación Live 2 Smell">
+        <a href="#l2s-coleccion">La colección</a>
+        <a href="#l2s-esencia">Nuestra esencia</a>
+      </nav>
+      <a class="l2s-header-link" href="#l2s-coleccion">Explorar colección</a>
+    </header>
+    <div class="l2s-content">
+      <a class="l2s-back" href="#proyectos">← Volver a proyectos</a>
+      <section class="l2s-hero" id="l2s-inicio">
+        <div class="l2s-hero-copy">
+          <p class="l2s-eyebrow"><span></span> EL ARTE DE ELEGIR TU AROMA</p>
+          <h1>Una fragancia,<br><em>una historia.</em></h1>
+          <p>Explora fragancias inspiradas en grandes perfumes y encuentra sus familias y notas olfativas.</p>
+          <a class="l2s-button" href="#l2s-coleccion">Descubrir la colección</a>
+          <span class="l2s-hero-foot">307 FRAGANCIAS · 3 COLECCIONES</span>
+        </div>
+        <div class="l2s-hero-art" aria-hidden="true">
+          <div class="l2s-orbit l2s-orbit-one"></div>
+          <div class="l2s-orbit l2s-orbit-two"></div>
+          <div class="l2s-bottle"><span>L2S</span></div>
+          <span class="l2s-art-caption">ENCUENTRA TU PRÓXIMA ESENCIA</span>
+        </div>
+      </section>
+      <section class="l2s-intro" id="l2s-esencia">
+        <span class="l2s-kicker">LA ESENCIA DE LIVE 2 SMELL</span>
+        <h2>Hay aromas que <em>lo dicen todo.</em></h2>
+        <p>Frescos, intensos, amaderados o especiados. Busca por el nombre de la fragancia, su inspiración o cualquiera de sus notas.</p>
+      </section>
+      <section class="l2s-catalog" id="l2s-coleccion">
+        <div class="l2s-catalog-heading">
+          <div>
+            <span class="l2s-kicker">ENCUENTRA TU ESENCIA</span>
+            <h2>La colección <em>completa.</em></h2>
+            <p>Busca nombres, imitaciones, familias y notas olfativas.</p>
+          </div>
+          <div class="l2s-count"><strong>307</strong><span>FRAGANCIAS<br>POR DESCUBRIR</span></div>
+        </div>
+        <div class="l2s-section-tabs" role="group" aria-label="Seleccionar colección">
+          <button class="l2s-section-tab active" type="button" data-section="Todas" aria-pressed="true">Toda la colección</button>
+          <button class="l2s-section-tab" type="button" data-section="Mujer" aria-pressed="false">Mujer</button>
+          <button class="l2s-section-tab" type="button" data-section="Hombre" aria-pressed="false">Hombre</button>
+          <button class="l2s-section-tab" type="button" data-section="Nicho" aria-pressed="false">Nicho</button>
+        </div>
+        <div class="l2s-toolbar">
+          <div class="l2s-range-tabs" role="group" aria-label="Filtrar por gama">
+            <button class="l2s-range-tab active" type="button" data-range="Todas" aria-pressed="true">Todas</button>
+            <button class="l2s-range-tab" type="button" data-range="Gama media" aria-pressed="false">Gama media</button>
+            <button class="l2s-range-tab" type="button" data-range="Gama alta" aria-pressed="false">Gama alta</button>
+            <button class="l2s-range-tab" type="button" data-range="Gama premium" aria-pressed="false">Gama premium</button>
+            <button class="l2s-range-tab" type="button" data-range="Colección nicho" aria-pressed="false">Colección nicho</button>
+          </div>
+          <label class="l2s-search">
+            <span aria-hidden="true">⌕</span>
+            <span class="sr-only">Buscar por nombre, imitación o notas</span>
+            <input id="l2s-search" type="search" placeholder="Nombre, imitación o notas olfativas">
+          </label>
+        </div>
+        <div class="l2s-results-line">
+          <span id="l2s-result-count" aria-live="polite">Cargando catálogo…</span>
+          <label>Ordenar
+            <select id="l2s-sort">
+              <option value="catalogo">Orden del catálogo</option>
+              <option value="nombre">Nombre A–Z</option>
+            </select>
+          </label>
+        </div>
+        <p class="l2s-status" id="l2s-status" role="status">Cargando las fragancias…</p>
+        <div class="l2s-products" id="l2s-products"></div>
+        <p id="l2s-empty" class="l2s-empty" hidden>No encontramos fragancias con esos criterios. Prueba otro nombre o nota.</p>
+        <p class="l2s-catalog-note">La información de equivalencias y algunas notas de la colección de nicho son orientativas. Confirma los detalles y la disponibilidad con Live 2 Smell.</p>
+      </section>
+      <section class="l2s-closing">
+        <span class="l2s-kicker">TU PRÓXIMA HISTORIA EMPIEZA AQUÍ</span>
+        <h2>El aroma que te acompaña<br><em>también habla de ti.</em></h2>
+        <a class="l2s-button l2s-button-light" href="#l2s-coleccion">Volver a la colección</a>
+      </section>
+    </div>
+  </main>
+
   <dialog id="install-help" aria-labelledby="install-title">
     <form method="dialog" class="install-dialog">
       <button class="dialog-close" aria-label="Cerrar">×</button>
@@ -104,6 +190,20 @@
       <p id="install-instructions">Abre el menú de tu navegador y elige «Instalar aplicación» o «Añadir a pantalla de inicio».</p>
       <button class="choose-video" value="close">Entendido</button>
     </form>
+  </dialog>
+
+  <dialog id="l2s-product-dialog" class="l2s-dialog" aria-labelledby="l2s-dialog-title">
+    <button class="l2s-dialog-close" type="button" aria-label="Cerrar ficha">×</button>
+    <div class="l2s-dialog-content">
+      <span class="l2s-kicker" id="l2s-dialog-range"></span>
+      <h2 id="l2s-dialog-title"></h2>
+      <p class="l2s-dialog-inspiration" id="l2s-dialog-inspiration"></p>
+      <div class="l2s-dialog-divider"></div>
+      <h3>Notas y familia olfativa</h3>
+      <div id="l2s-dialog-details" class="l2s-dialog-details"></div>
+      <p class="l2s-detail-note">Información del catálogo de Live 2 Smell. Consulta disponibilidad directamente con la marca.</p>
+      <button class="l2s-button l2s-dialog-continue" type="button">Seguir descubriendo</button>
+    </div>
   </dialog>
 
   <footer><div class="wrap">Braulio Gilabert · <a href="https://github.com/braugilabert">GitHub</a></div></footer>

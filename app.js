@@ -1,5 +1,6 @@
 const details = {
   'youtube-ai-editor': { description: 'Editor de vídeo local que transcribe grabaciones y selecciona fragmentos mediante Whisper, modelos de lenguaje y FFmpeg.', image: 'assets/youtube-ai-editor.png', label: 'Inteligencia artificial' },
+  'Live-2-Smell-fragancias': { description: 'Explora 307 fragancias por nombre, inspiración, familia olfativa y notas; abre cada ficha para ver sus detalles.', image: 'assets/live-2-smell.png', label: 'Catálogo navegable' },
   'Flota-de-Indias': { description: 'Prototipo de estrategia económica y naval: organiza expediciones, comercia con América y completa el tornaviaje.', image: 'assets/flota.png', label: 'Juego de estrategia' },
   'Carta-Clara': { description: 'Web y colección de ejemplos para una marca editorial especializada en newsletters claras y cuidadas.', image: 'assets/carta-clara.png', label: 'Diseño web' },
   Recetario: { description: 'Recetario familiar ilustrado con recetas de la familia, maquetas editoriales y ediciones en PDF.', image: 'assets/recetario.png', label: 'Diseño editorial' },
@@ -7,7 +8,6 @@ const details = {
   'Newsletter-Matthew': { description: 'Newsletter semanal con ejercicios de neurociencia, idiomas y música, además de noticias de España.', image: 'assets/newsletter.png', label: 'Newsletter' },
   'Newsletter-con-Python': { description: 'Newsletter automatizada con Python y GitHub Actions que reúne noticias, contenidos de idiomas y un test de abogacía.', image: 'assets/newsletter-python.png', label: 'Automatización' },
   'App-Hazmelacompra': { description: 'Prototipo de compra en varios supermercados con una sola entrega, seguimiento de pedidos y panel de reparto.', image: 'assets/hazmelacompra.png', label: 'Aplicación web' },
-  'Live-2-Smell-fragancias': { description: 'Catálogos y prototipo web de fragancias, con búsqueda, filtros y fichas de producto.', image: 'assets/live-2-smell.png', label: 'Catálogo web' },
   'Power-Bi': { description: 'Informes de Power BI sobre atributos, compradores y operaciones, con documentación para interpretar sus visualizaciones.', image: 'assets/power-bi.svg', label: 'Visualización' },
   Prediction_views_ML: { description: 'Proyecto de predicción de visualizaciones mediante aprendizaje automático.', image: 'assets/prediction-views.png', label: 'Machine learning' },
   'EDA-SirAlatriste-Youtube-Channel': { description: 'Análisis exploratorio de datos del canal de YouTube Sir Alatriste.', image: 'assets/youtube-eda.png', imagePosition: 'center', label: 'Análisis de datos' },
@@ -39,13 +39,14 @@ function render() {
   for (const repo of selected) {
     const project = details[repo.name] || {};
     const isDemo = repo.name === 'youtube-ai-editor';
+    const isLiveSmell = repo.name === 'Live-2-Smell-fragancias';
     const card = el('a', 'card');
-    card.href = isDemo ? '#demo-youtube-ai-editor' : repo.html_url;
-    if (!isDemo) {
+    card.href = isDemo ? '#demo-youtube-ai-editor' : isLiveSmell ? '#demo-live-2-smell' : repo.html_url;
+    if (!isDemo && !isLiveSmell) {
       card.target = '_blank';
       card.rel = 'noopener noreferrer';
     }
-    card.setAttribute('aria-label', isDemo ? `Abrir demo de ${repo.name}` : `Abrir repositorio ${repo.name}`);
+    card.setAttribute('aria-label', isDemo || isLiveSmell ? `Abrir ${project.label} de ${repo.name}` : `Abrir repositorio ${repo.name}`);
 
     if (project.image) {
       const image = el('img', 'card-image');
@@ -64,7 +65,7 @@ function render() {
     const top = el('div', 'card-top');
     top.append(
       el('span', '', isDemo ? 'Demo interactiva' : project.label || repo.language || 'Repositorio'),
-      el('span', '', isDemo ? '▶' : '↗')
+      el('span', '', isDemo ? '▶' : isLiveSmell ? '⌕' : '↗')
     );
     body.append(top, el('h3', '', repo.name.replace(/[-_]/g, ' ')));
     body.append(el('p', '', project.description || repo.description || 'Este repositorio todavía no tiene una descripción disponible.'));
@@ -74,7 +75,7 @@ function render() {
       el('span', '', repo.language || 'GitHub'),
       el('span', '', repo.pushed_at
         ? `Actualizado ${new Intl.DateTimeFormat('es-ES', { month: 'short', year: 'numeric' }).format(new Date(repo.pushed_at))}`
-        : isDemo ? 'Abrir demo' : 'Ver repositorio')
+        : isDemo ? 'Abrir demo' : isLiveSmell ? 'Buscar fragancias' : 'Ver repositorio')
     );
     body.append(bottom);
     card.append(body);
@@ -119,10 +120,16 @@ async function loadRepos() {
 
 function route() {
   const showDemo = location.hash === '#demo-youtube-ai-editor';
-  document.querySelector('#portfolio-page').hidden = showDemo;
+  const showLiveSmell = location.hash === '#demo-live-2-smell' || location.hash.startsWith('#l2s-');
+  document.querySelector('#portfolio-page').hidden = showDemo || showLiveSmell;
   document.querySelector('#project-page').hidden = !showDemo;
-  document.title = showDemo ? 'YouTube AI Editor · Demo' : 'Braulio Gilabert · Proyectos';
+  document.querySelector('#live2smell-page').hidden = !showLiveSmell;
+  document.title = showDemo
+    ? 'YouTube AI Editor · Demo'
+    : showLiveSmell ? 'Live 2 Smell · Catálogo de fragancias' : 'Braulio Gilabert · Proyectos';
   if (showDemo) {
+    window.scrollTo(0, 0);
+  } else if (showLiveSmell && location.hash === '#demo-live-2-smell') {
     window.scrollTo(0, 0);
   } else if (location.hash === '#proyectos') {
     requestAnimationFrame(() => document.querySelector('#proyectos').scrollIntoView());
@@ -132,6 +139,138 @@ function route() {
 window.addEventListener('hashchange', route);
 route();
 loadRepos();
+
+const l2sGrid = document.querySelector('#l2s-products');
+const l2sSearch = document.querySelector('#l2s-search');
+const l2sSort = document.querySelector('#l2s-sort');
+const l2sCount = document.querySelector('#l2s-result-count');
+const l2sStatus = document.querySelector('#l2s-status');
+const l2sEmpty = document.querySelector('#l2s-empty');
+const l2sDialog = document.querySelector('#l2s-product-dialog');
+let l2sCatalog = [];
+let l2sSection = 'Todas';
+let l2sRange = 'Todas';
+
+function normalizeText(text) {
+  return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('es');
+}
+
+function renderLive2Smell() {
+  const terms = normalizeText(l2sSearch.value.trim()).split(/\s+/).filter(Boolean);
+  let matches = l2sCatalog.filter(product => {
+    if (l2sSection !== 'Todas' && product.section !== l2sSection) return false;
+    if (l2sRange !== 'Todas' && product.range !== l2sRange) return false;
+    const searchable = normalizeText([
+      product.id,
+      product.name,
+      product.inspiration,
+      product.section,
+      product.range,
+      ...product.details
+    ].join(' '));
+    return terms.every(term => searchable.includes(term));
+  });
+
+  if (l2sSort.value === 'nombre') {
+    matches = matches.slice().sort((a, b) => a.name.localeCompare(b.name, 'es'));
+  }
+  l2sCount.textContent = `${matches.length} ${matches.length === 1 ? 'fragancia' : 'fragancias'}`;
+  l2sEmpty.hidden = matches.length > 0;
+  l2sGrid.replaceChildren();
+
+  for (const product of matches) {
+    const card = el('article', 'l2s-product-card');
+    const artwork = el('div', 'l2s-product-art');
+    artwork.setAttribute('aria-hidden', 'true');
+    artwork.append(el('span', 'l2s-product-number', `Nº ${Number(product.id)}`));
+
+    const meta = el('div', 'l2s-product-meta');
+    meta.append(el('span', '', product.section), el('span', '', product.range));
+    const info = el('div', 'l2s-product-info');
+    info.append(el('h3', '', product.name));
+    info.append(el('p', 'l2s-inspiration', product.inspiration));
+    const family = product.details.find(detail => normalizeText(detail).startsWith('familia olfativa'));
+    if (family) info.append(el('p', 'l2s-family', family));
+    const button = el('button', 'l2s-detail-button', 'Ver notas y detalles');
+    button.type = 'button';
+    button.dataset.productKey = product.key;
+    info.append(button);
+    card.append(artwork, meta, info);
+    l2sGrid.append(card);
+  }
+}
+
+async function loadLive2SmellCatalog() {
+  try {
+    const response = await fetch('./assets/live2smell-catalog.json');
+    if (!response.ok) throw new Error(`El catálogo respondió ${response.status}`);
+    const products = await response.json();
+    if (!Array.isArray(products) || !products.every(product =>
+      product.key && product.name && product.inspiration && Array.isArray(product.details))) {
+      throw new Error('El catálogo tiene un formato inesperado');
+    }
+    l2sCatalog = products;
+    document.querySelector('.l2s-count strong').textContent = String(products.length);
+    l2sStatus.textContent = 'Busca por nombre de fragancia, perfume de inspiración, familia olfativa o notas.';
+    renderLive2Smell();
+  } catch (error) {
+    l2sStatus.textContent = 'No se pudo cargar el catálogo. Vuelve a intentarlo con conexión.';
+    console.error('No se pudo cargar el catálogo de Live 2 Smell:', error);
+  }
+}
+
+document.querySelectorAll('.l2s-section-tab').forEach(button => {
+  button.addEventListener('click', () => {
+    l2sSection = button.dataset.section;
+    document.querySelectorAll('.l2s-section-tab').forEach(tab => {
+      const active = tab === button;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-pressed', String(active));
+    });
+    renderLive2Smell();
+  });
+});
+
+document.querySelectorAll('.l2s-range-tab').forEach(button => {
+  button.addEventListener('click', () => {
+    l2sRange = button.dataset.range;
+    document.querySelectorAll('.l2s-range-tab').forEach(tab => {
+      const active = tab === button;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-pressed', String(active));
+    });
+    renderLive2Smell();
+  });
+});
+
+l2sSearch.addEventListener('input', renderLive2Smell);
+l2sSort.addEventListener('change', renderLive2Smell);
+l2sGrid.addEventListener('click', event => {
+  const button = event.target.closest('[data-product-key]');
+  if (!button) return;
+  const product = l2sCatalog.find(item => item.key === button.dataset.productKey);
+  if (!product) return;
+
+  document.querySelector('#l2s-dialog-title').textContent = product.name;
+  document.querySelector('#l2s-dialog-range').textContent = `${product.section} · ${product.range} · Nº ${Number(product.id)}`;
+  document.querySelector('#l2s-dialog-inspiration').textContent = product.inspiration;
+  const details = document.querySelector('#l2s-dialog-details');
+  details.replaceChildren();
+  if (product.details.length) {
+    product.details.forEach(detail => details.append(el('p', '', detail)));
+  } else {
+    details.append(el('p', '', 'Información olfativa pendiente de completar.'));
+  }
+  l2sDialog.showModal();
+});
+
+document.querySelectorAll('.l2s-dialog-close,.l2s-dialog-continue').forEach(button => {
+  button.addEventListener('click', () => l2sDialog.close());
+});
+l2sDialog.addEventListener('click', event => {
+  if (event.target === l2sDialog) l2sDialog.close();
+});
+loadLive2SmellCatalog();
 
 const installButton = document.querySelector('#install-app');
 const installHelp = document.querySelector('#install-help');

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'braugilabert-projects-v1';
+const CACHE_NAME = 'braugilabert-projects-v3';
 const APP_FILES = [
   './',
   './index.html',
@@ -16,6 +16,7 @@ const APP_FILES = [
   './assets/flota.png',
   './assets/hazmelacompra.png',
   './assets/live-2-smell.png',
+  './assets/live2smell-catalog.json',
   './assets/newsletter-python.png',
   './assets/newsletter.png',
   './assets/power-bi.svg',
