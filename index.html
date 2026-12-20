@@ -1,1 +1,112 @@
-﻿<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Proyectos de Braulio Gilabert: juegos, aplicaciones, datos e inteligencia artificial."><title>Braulio Gilabert · Proyectos</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="overrides.css"></head><body><main class="wrap"><header class="profile"><img class="avatar" src="https://github.com/braugilabert.png?size=300" alt="Foto de perfil de Braulio Gilabert"><div class="profile-content"><h1>Braulio Gilabert</h1><p class="subtitle">Datos, tecnología e ideas.</p><div class="social"><a href="https://github.com/braugilabert">GitHub</a><a href="mailto:braulio2297@gmail.com">Email</a><a href="https://www.linkedin.com/in/braugilabert">LinkedIn</a></div></div></header><section id="proyectos" class="projects"><div class="section-heading"><h2>Mis proyectos</h2><p>Juegos, aplicaciones, análisis y experimentos en abierto.</p></div><div class="filters"><button class="filter active" data-filter="all">Todos</button><button class="filter" data-filter="year">Último año</button></div><div class="grid" id="repos" aria-live="polite"></div><p class="notice" id="status">Cargando proyectos desde GitHub…</p></section></main><footer><div class="wrap">Braulio Gilabert · <a href="https://github.com/braugilabert">GitHub</a></div></footer><script src="app.js"></script></body></html>
+﻿<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Proyectos de Braulio Gilabert: juegos, aplicaciones, datos e inteligencia artificial.">
+  <meta name="theme-color" content="#1b2038">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Braulio Gilabert · Proyectos</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="stylesheet" href="overrides.css">
+</head>
+<body>
+  <main class="wrap" id="portfolio-page">
+    <header class="profile">
+      <img class="avatar" src="assets/profile.png" alt="Foto de perfil de Braulio Gilabert">
+      <div class="profile-content">
+        <h1>Braulio Gilabert</h1>
+        <p class="subtitle">Datos, tecnología e ideas.</p>
+        <div class="social">
+          <a href="https://github.com/braugilabert">GitHub</a>
+          <a href="mailto:braulio2297@gmail.com">Email</a>
+          <a href="https://www.linkedin.com/in/braugilabert">LinkedIn</a>
+          <button class="install-app" id="install-app" type="button">Instalar app</button>
+        </div>
+      </div>
+    </header>
+    <section id="proyectos" class="projects">
+      <div class="section-heading">
+        <h2>Mis proyectos</h2>
+        <p>Juegos, aplicaciones, análisis y experimentos en abierto.</p>
+      </div>
+      <div class="filters">
+        <button class="filter active" data-filter="all">Todos</button>
+        <button class="filter" data-filter="year">Último año</button>
+      </div>
+      <div class="grid" id="repos" aria-live="polite"></div>
+      <p class="notice" id="status">Cargando proyectos desde GitHub…</p>
+    </section>
+  </main>
+
+  <main id="project-page" class="project-page" hidden>
+    <div class="project-shell">
+      <a class="back-link" href="#proyectos">← Volver a proyectos</a>
+      <header class="demo-heading">
+        <p class="demo-kicker">Demo interactiva · Proyecto reciente</p>
+        <h1>YouTube AI Editor</h1>
+        <p>Una vista previa en el navegador del editor local de vídeo. Elige un vídeo de tu dispositivo y navega por momentos de ejemplo.</p>
+      </header>
+      <section class="editor-demo" aria-label="Vista previa del editor de vídeo">
+        <div class="editor-toolbar">
+          <span class="editor-brand"><span class="editor-mark">▶</span> Editor de vídeo</span>
+          <span class="local-badge">● Solo en este dispositivo</span>
+        </div>
+        <div class="video-stage" id="video-stage">
+          <div class="video-empty" id="video-empty">
+            <span class="upload-mark">＋</span>
+            <h2>Empieza con un vídeo</h2>
+            <p>Selecciona un archivo para previsualizarlo aquí. No se carga ni se envía a ningún servidor.</p>
+            <button type="button" class="choose-video" id="choose-video">Elegir vídeo</button>
+          </div>
+          <video id="video-preview" controls playsinline preload="metadata" hidden></video>
+        </div>
+        <input id="video-file" type="file" accept="video/*" hidden>
+        <p class="video-name" id="video-name" aria-live="polite">No hay ningún vídeo seleccionado.</p>
+        <div class="moments">
+          <div class="moments-heading">
+            <div>
+              <h2>Momentos de ejemplo</h2>
+              <p>Marcas ilustrativas para explorar la navegación; no son un análisis de tu vídeo.</p>
+            </div>
+            <span class="sample-tag">MUESTRA</span>
+          </div>
+          <div class="moment-list">
+            <button class="moment" type="button" data-seconds="18">
+              <span class="moment-time">00:18</span>
+              <span><strong>La idea principal</strong><small>Un punto de partida para el montaje</small></span>
+              <span class="moment-play" aria-hidden="true">▶</span>
+            </button>
+            <button class="moment" type="button" data-seconds="65">
+              <span class="moment-time">01:05</span>
+              <span><strong>Un momento destacado</strong><small>Salta a otra parte del vídeo</small></span>
+              <span class="moment-play" aria-hidden="true">▶</span>
+            </button>
+            <button class="moment" type="button" data-seconds="132">
+              <span class="moment-time">02:12</span>
+              <span><strong>Cierre</strong><small>Explora el tramo final</small></span>
+              <span class="moment-play" aria-hidden="true">▶</span>
+            </button>
+          </div>
+        </div>
+        <p class="demo-disclaimer">Esta es una demo de interfaz. El procesamiento con IA del proyecto original se ejecuta localmente en un ordenador y no en esta página.</p>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="install-help" aria-labelledby="install-title">
+    <form method="dialog" class="install-dialog">
+      <button class="dialog-close" aria-label="Cerrar">×</button>
+      <h2 id="install-title">Añadir a la pantalla de inicio</h2>
+      <p id="install-instructions">Abre el menú de tu navegador y elige «Instalar aplicación» o «Añadir a pantalla de inicio».</p>
+      <button class="choose-video" value="close">Entendido</button>
+    </form>
+  </dialog>
+
+  <footer><div class="wrap">Braulio Gilabert · <a href="https://github.com/braugilabert">GitHub</a></div></footer>
+  <script src="app.js"></script>
+</body>
+</html>
