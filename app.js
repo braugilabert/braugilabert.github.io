@@ -1,6 +1,7 @@
 ﻿const details={
  'Flota-de-Indias':{description:'Prototipo de estrategia económica y naval: organiza expediciones, comercia con América y completa el tornaviaje.',image:'assets/flota.png',label:'Juego de estrategia'},
  'Carta-Clara':{description:'Web y colección de ejemplos para una marca editorial especializada en newsletters claras y cuidadas.',image:'assets/carta-clara.png',label:'Diseño web'},
+ 'Recetario':{description:'Recetario familiar ilustrado con recetas de la familia, maquetas editoriales y ediciones en PDF.',image:'assets/recetario.png',label:'Diseño editorial'},
  'Extinct-animals-art':{description:'Generador local de láminas ilustradas de especies extintas, con paisajes y texturas de acuarela.',image:'assets/animales.png',label:'Arte generativo'},
  'Newsletter-Matthew':{description:'Newsletter semanal con ejercicios de neurociencia, idiomas y música, además de noticias de España.',image:'assets/newsletter.png',label:'Newsletter'},
  'Newsletter-con-Python':{description:'Newsletter automatizada con Python y GitHub Actions que reúne noticias, contenidos de idiomas y un test de abogacía.',label:'Automatización'},
