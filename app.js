@@ -6,7 +6,7 @@
  'Newsletter-Matthew':{description:'Newsletter semanal con ejercicios de neurociencia, idiomas y música, además de noticias de España.',image:'assets/newsletter.png',label:'Newsletter'},
  'Newsletter-con-Python':{description:'Newsletter automatizada con Python y GitHub Actions que reúne noticias, contenidos de idiomas y un test de abogacía.',label:'Automatización'},
  'App-Hazmelacompra':{description:'Prototipo de compra en varios supermercados con una sola entrega, seguimiento de pedidos y panel de reparto.',label:'Aplicación web'},
- 'Live-2-Smell-fragancias':{description:'Catálogos y prototipo web de fragancias, con búsqueda, filtros y fichas de producto.',label:'Catálogo web'},
+ 'Live-2-Smell-fragancias':{description:'Catálogos y prototipo web de fragancias, con búsqueda, filtros y fichas de producto.',image:'assets/live-2-smell.png',label:'Catálogo web'},
  'Power-Bi':{description:'Informes de Power BI sobre atributos, compradores y operaciones, con documentación para interpretar sus visualizaciones.',label:'Visualización'},
  'youtube-ai-editor':{description:'Editor de vídeo local que transcribe grabaciones y selecciona fragmentos mediante Whisper, modelos de lenguaje y FFmpeg.',label:'Inteligencia artificial'},
  'Prediction_views_ML':{description:'Proyecto de predicción de visualizaciones mediante aprendizaje automático.',label:'Machine learning'},
