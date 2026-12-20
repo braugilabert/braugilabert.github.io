@@ -8,7 +8,7 @@
  'App-Hazmelacompra':{description:'Prototipo de compra en varios supermercados con una sola entrega, seguimiento de pedidos y panel de reparto.',image:'assets/hazmelacompra.png',label:'Aplicación web'},
  'Live-2-Smell-fragancias':{description:'Catálogos y prototipo web de fragancias, con búsqueda, filtros y fichas de producto.',image:'assets/live-2-smell.png',label:'Catálogo web'},
  'Power-Bi':{description:'Informes de Power BI sobre atributos, compradores y operaciones, con documentación para interpretar sus visualizaciones.',label:'Visualización'},
- 'youtube-ai-editor':{description:'Editor de vídeo local que transcribe grabaciones y selecciona fragmentos mediante Whisper, modelos de lenguaje y FFmpeg.',label:'Inteligencia artificial'},
+ 'youtube-ai-editor':{description:'Editor de vídeo local que transcribe grabaciones y selecciona fragmentos mediante Whisper, modelos de lenguaje y FFmpeg.',image:'assets/youtube-ai-editor.png',label:'Inteligencia artificial'},
  'Prediction_views_ML':{description:'Proyecto de predicción de visualizaciones mediante aprendizaje automático.',label:'Machine learning'},
  'EDA-SirAlatriste-Youtube-Channel':{description:'Análisis exploratorio de datos del canal de YouTube Sir Alatriste.',label:'Análisis de datos'},
  'API_Predictions':{description:'Proyecto de predicciones y trabajo con datos mediante API.',label:'Datos'},
