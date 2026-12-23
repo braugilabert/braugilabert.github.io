@@ -155,3 +155,13 @@
 .view-switch{position:fixed;right:18px;bottom:18px;z-index:10000;border:1px solid #879ce7;border-radius:100px;padding:10px 16px;background:#1b2038;color:#fff;box-shadow:0 4px 18px #0006;font:600 .8rem Inter,system-ui,sans-serif;cursor:pointer}
 .view-switch:hover{background:#344a91}
 html[data-view="mobile"] body{width:390px;max-width:100%;margin-inline:auto}
+
+.voyage-intro[hidden],.voyage-seen .voyage-intro{display:none}
+.voyage-skip{position:absolute;z-index:2;right:clamp(20px,4vw,48px);bottom:24px;pointer-events:auto;background:#18263cde;color:#fff;border:1px solid #ffffffa6;border-radius:100px;padding:12px 18px;font:600 .85rem Inter,system-ui,sans-serif;cursor:pointer}
+.featured-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-bottom:58px}
+.featured-heading{margin-top:20px}.all-projects-heading{margin-bottom:20px}
+.featured-grid .card{border-color:#5a71aa}.card-top{gap:10px;flex-wrap:wrap}.card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.card-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 13px;border:1px solid #7084bd;border-radius:10px;font-size:.82rem;font-weight:700}.card-actions a:hover{background:#465b99}.card-actions .card-action-primary{background:#4869e3;border-color:#4869e3;color:#fff}
+.project-controls{display:flex;gap:14px;align-items:end;flex-wrap:wrap;margin-bottom:15px}.project-controls label{display:grid;gap:5px;color:#cbd5ed;font-size:.8rem;font-weight:650}.project-search{flex:1;min-width:min(100%,260px)}.project-controls input,.project-controls select{width:100%;min-height:44px;border:1px solid #65759f;border-radius:10px;background:#222944;color:#fff;padding:10px 12px;font:inherit}.project-controls input:focus-visible,.project-controls select:focus-visible,.view-switch select:focus-visible{outline:3px solid #91a8ff;outline-offset:3px}.filters{flex-wrap:wrap}.filter{min-height:44px}
+.view-switch{display:flex;align-items:center;gap:8px;padding:7px 10px 7px 14px}.view-switch select{max-width:120px;min-height:38px;border:1px solid #879ce7;border-radius:8px;background:#293455;color:#fff;font:inherit;padding:5px}
+@media(max-width:760px){.featured-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.project-category{flex:1;min-width:150px}}
+@media(max-width:480px){.featured-grid{grid-template-columns:1fr}.view-switch{right:10px;bottom:10px}.voyage-skip{bottom:20px}.card-actions a{flex:1}.project-controls label{width:100%}}

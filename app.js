@@ -29,74 +29,86 @@ function el(tag, cls, value) {
   return node;
 }
 
+const projectCategories = {
+  'youtube-ai-editor': 'data', 'Live-2-Smell-fragancias': 'apps', 'Flota-de-Indias': 'games',
+  'Carta-Clara': 'creative', Recetario: 'creative', 'Extinct-animals-art': 'creative',
+  'Newsletter-Matthew': 'automation', 'Newsletter-con-Python': 'automation',
+  'App-Hazmelacompra': 'apps', 'App-Recetario': 'apps', 'Power-Bi': 'data',
+  Prediction_views_ML: 'data', 'EDA-SirAlatriste-Youtube-Channel': 'data',
+  API_Predictions: 'data', 'Data-Science-Brau-Recopilations': 'data'
+};
+const featuredProjects = [
+  { name: 'App-Recetario', title: 'App Recetario', description: 'Consulta las recetas familiares y encuentra tus platos favoritos.', image: 'assets/app-recetario-vista.png', label: 'Aplicación web', url: '/App-Recetario/', action: 'Abrir aplicación' },
+  { name: 'Extinct-animals-art', title: 'Animales extintos', description: details['Extinct-animals-art'].description, image: 'assets/animales.png', label: 'Arte generativo' },
+  { name: 'youtube-ai-editor', title: 'YouTube AI Editor', description: details['youtube-ai-editor'].description, image: 'assets/youtube-ai-editor.png', label: 'Inteligencia artificial', url: '#demo-youtube-ai-editor', action: 'Probar demo' }
+];
+function projectCard(repo, project, featured = false) {
+  const card = el('article', 'card');
+  if (project.image) {
+    const image = el('img', 'card-image');
+    image.src = project.image;
+    image.alt = `Vista previa de ${project.title || repo.name}`;
+    image.loading = 'lazy';
+    if (project.imagePosition) image.style.objectPosition = project.imagePosition;
+    card.append(image);
+  } else {
+    const visual = el('div', 'card-visual');
+    visual.append(el('span', 'visual-mark', '✳'), el('span', 'visual-label', project.label || repo.language || 'Proyecto'));
+    card.append(visual);
+  }
+  const body = el('div', 'card-body');
+  const top = el('div', 'card-top');
+  top.append(el('span', '', featured ? 'Destacado · ' + project.label : project.label || repo.language || 'Repositorio'));
+  if (repo.name === 'Flota-de-Indias' || repo.name === 'App-Hazmelacompra') top.append(el('span', '', 'Prototipo'));
+  body.append(top, el('h3', '', project.title || repo.name.replace(/[-_]/g, ' ')));
+  body.append(el('p', '', project.description || repo.description || 'Este repositorio todavía no tiene una descripción disponible.'));
+  const bottom = el('div', 'card-bottom');
+  bottom.append(el('span', '', repo.language || project.label || 'Proyecto'));
+  if (repo.pushed_at && !Number.isNaN(Date.parse(repo.pushed_at))) bottom.append(el('span', '', `Actualizado ${new Intl.DateTimeFormat('es-ES', { month: 'short', year: 'numeric' }).format(new Date(repo.pushed_at))}`));
+  body.append(bottom);
+  const actions = el('div', 'card-actions');
+  const demo = project.url || (repo.name === 'youtube-ai-editor' ? '#demo-youtube-ai-editor' : repo.name === 'Live-2-Smell-fragancias' ? '#demo-live-2-smell' : repo.name === 'App-Recetario' ? '/App-Recetario/' : '');
+  if (demo) {
+    const link = el('a', 'card-action-primary', project.action || (repo.name === 'App-Recetario' ? 'Abrir aplicación' : 'Probar demo'));
+    link.href = demo; actions.append(link);
+  }
+  const code = el('a', 'card-action-code', 'Ver código ↗');
+  code.href = repo.html_url || `https://github.com/braugilabert/${repo.name}`;
+  code.target = '_blank'; code.rel = 'noopener noreferrer';
+  actions.append(code); body.append(actions); card.append(body);
+  return card;
+}
 function render() {
   grid.replaceChildren();
-  const visible = repos.filter(repo => !hiddenRepos.has(repo.name));
-  const selected = filter === 'year'
-    ? visible.filter(repo => repo.pushed_at && Date.now() - new Date(repo.pushed_at).getTime() <= 365.25 * 864e5)
-    : visible;
-
-  for (const repo of selected) {
-    const project = details[repo.name] || {};
-    const isDemo = repo.name === 'youtube-ai-editor';
-    const isLiveSmell = repo.name === 'Live-2-Smell-fragancias';
-    const card = el('a', 'card');
-    card.href = isDemo ? '#demo-youtube-ai-editor' : isLiveSmell ? '#demo-live-2-smell' : repo.html_url;
-    if (!isDemo && !isLiveSmell) {
-      card.target = '_blank';
-      card.rel = 'noopener noreferrer';
-    }
-    card.setAttribute('aria-label', isDemo || isLiveSmell ? `Abrir ${project.label} de ${repo.name}` : `Abrir repositorio ${repo.name}`);
-
-    if (project.image) {
-      const image = el('img', 'card-image');
-      image.src = project.image;
-      image.alt = `Vista previa de ${repo.name}`;
-      image.loading = 'lazy';
-      if (project.imagePosition) image.style.objectPosition = project.imagePosition;
-      card.append(image);
-    } else {
-      const visual = el('div', 'card-visual');
-      visual.append(el('span', 'visual-mark', '✳'), el('span', 'visual-label', project.label || repo.language || 'Proyecto'));
-      card.append(visual);
-    }
-
-    const body = el('div', 'card-body');
-    const top = el('div', 'card-top');
-    top.append(
-      el('span', '', isDemo ? 'Demo interactiva' : project.label || repo.language || 'Repositorio'),
-      el('span', '', isDemo ? '▶' : isLiveSmell ? '⌕' : '↗')
-    );
-    body.append(top, el('h3', '', repo.name.replace(/[-_]/g, ' ')));
-    body.append(el('p', '', project.description || repo.description || 'Este repositorio todavía no tiene una descripción disponible.'));
-
-    const bottom = el('div', 'card-bottom');
-    bottom.append(
-      el('span', '', repo.language || 'GitHub'),
-      el('span', '', repo.pushed_at
-        ? `Actualizado ${new Intl.DateTimeFormat('es-ES', { month: 'short', year: 'numeric' }).format(new Date(repo.pushed_at))}`
-        : isDemo ? 'Abrir demo' : isLiveSmell ? 'Buscar fragancias' : 'Ver repositorio')
-    );
-    body.append(bottom);
-    card.append(body);
-    grid.append(card);
+  const featured = document.querySelector('#featured-projects');
+  featured.replaceChildren();
+  for (const project of featuredProjects) {
+    const repo = repos.find(item => item.name.toLowerCase() === project.name.toLowerCase()) || { name: project.name };
+    featured.append(projectCard(repo, project, true));
   }
-
-  status.textContent = live
-    ? selected.length ? 'Datos públicos de GitHub · Ordenados por última actividad.' : 'No hay repositorios con actividad en el último año.'
-    : filter === 'year'
-      ? 'No se han podido consultar las fechas de GitHub. Prueba de nuevo más tarde.'
-      : 'Mostrando una selección de proyectos. No se han podido consultar los datos actuales de GitHub.';
+  const query = document.querySelector('#project-search').value.trim().toLocaleLowerCase('es');
+  const category = document.querySelector('#project-category').value;
+  const selected = repos.filter(repo => {
+    if (hiddenRepos.has(repo.name)) return false;
+    if (filter === 'year' && (!repo.pushed_at || Date.now() - new Date(repo.pushed_at).getTime() > 365.25 * 864e5)) return false;
+    if (category !== 'all' && (projectCategories[repo.name] || 'other') !== category) return false;
+    const project = details[repo.name] || {};
+    return [repo.name, repo.description, repo.language, project.description, project.label].filter(Boolean).join(' ').toLocaleLowerCase('es').includes(query);
+  });
+  for (const repo of selected) grid.append(projectCard(repo, details[repo.name] || {}));
+  status.textContent = selected.length
+    ? `${selected.length} ${selected.length === 1 ? 'proyecto' : 'proyectos'} · ${live ? 'Datos públicos de GitHub' : 'Selección disponible sin conexión a GitHub'}.`
+    : !live && filter === 'year' ? 'No se han podido consultar las fechas de GitHub. Prueba de nuevo más tarde.' : 'No hay proyectos que coincidan con los filtros.';
 }
-
 document.querySelectorAll('.filter').forEach(button => {
   button.addEventListener('click', () => {
-    document.querySelectorAll('.filter').forEach(item => item.classList.remove('active'));
-    button.classList.add('active');
-    filter = button.dataset.filter;
-    render();
+    document.querySelectorAll('.filter').forEach(item => { item.classList.remove('active'); item.setAttribute('aria-pressed', 'false'); });
+    button.classList.add('active'); button.setAttribute('aria-pressed', 'true');
+    filter = button.dataset.filter; render();
   });
 });
+document.querySelector('#project-search').addEventListener('input', render);
+document.querySelector('#project-category').addEventListener('change', render);
 
 async function loadRepos() {
   try {
@@ -395,14 +407,27 @@ for (const sheet of document.styleSheets) {
 mobileRules.textContent = mobileCss;
 document.head.appendChild(mobileRules);
 
-let currentView = window.matchMedia('(max-width: 760px)').matches ? 'mobile' : 'desktop';
-function setView(view) {
-  currentView = view;
-  document.documentElement.dataset.view = view;
-  viewport.content = view === 'desktop' ? 'width=1280' : 'width=device-width,initial-scale=1';
-  const next = view === 'mobile' ? 'escritorio' : 'móvil';
-  viewSwitch.textContent = `Ver versión de ${next}`;
-  viewSwitch.setAttribute('aria-label', `Cambiar a la versión de ${next}`);
+const viewMedia = window.matchMedia('(max-width: 760px)');
+let viewPreference = 'auto';
+try { viewPreference = localStorage.getItem('view-preference') || 'auto'; } catch (error) {}
+if (!['auto', 'mobile', 'desktop'].includes(viewPreference)) viewPreference = 'auto';
+function setView(preference) {
+  viewPreference = preference;
+  const effective = preference === 'auto' ? (viewMedia.matches ? 'mobile' : 'desktop') : preference;
+  document.documentElement.dataset.view = preference === 'mobile' ? 'mobile' : effective === 'desktop' ? 'desktop' : 'auto';
+  // En automático se mantiene el viewport nativo para responder al giro y al redimensionado.
+  viewport.content = preference === 'desktop' ? 'width=1280' : 'width=device-width,initial-scale=1';
+  viewSwitch.value = preference;
+  try { localStorage.setItem('view-preference', preference); } catch (error) {}
 }
-viewSwitch.addEventListener('click', () => setView(currentView === 'mobile' ? 'desktop' : 'mobile'));
-setView(currentView);
+viewSwitch.addEventListener('change', () => setView(viewSwitch.value));
+viewMedia.addEventListener('change', () => { if (viewPreference === 'auto') setView('auto'); });
+setView(viewPreference);
+
+const intro = document.querySelector('#voyage-intro');
+const skipIntro = document.querySelector('#voyage-skip');
+if (document.documentElement.classList.contains('voyage-seen') || window.matchMedia('(prefers-reduced-motion: reduce)').matches) intro.hidden = true;
+function dismissIntro() { intro.hidden = true; }
+skipIntro.addEventListener('click', dismissIntro);
+intro.addEventListener('animationend', event => { if (event.animationName === 'voyage-dismiss') dismissIntro(); });
+try { sessionStorage.setItem('voyage-seen', '1'); } catch (error) {}

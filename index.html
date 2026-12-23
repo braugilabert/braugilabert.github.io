@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="es">
 <head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
   <meta charset="utf-8">
@@ -12,6 +12,7 @@
   <link rel="icon" href="assets/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/icon-180.png">
   <link rel="stylesheet" href="overrides.css">
+  <script>try { if (sessionStorage.getItem("voyage-seen")) document.documentElement.classList.add("voyage-seen"); } catch (e) {}</script>
     <style>
       .recetario-feature{display:flex;gap:1.1rem;align-items:flex-start;margin:1.2rem 0;padding:1.4rem;border:1px solid #4b6090;border-radius:18px;background:linear-gradient(120deg,#202b48,#29395b);color:#fff;box-shadow:0 10px 30px #10172a24}
       .recetario-feature-icon{font-size:2.4rem;line-height:1;background:#ffffff16;border-radius:14px;padding:.8rem}
@@ -31,8 +32,9 @@
     </style>
 </head>
 <body>
-  <button class="view-switch" id="view-switch" type="button" aria-label="Cambiar la versión de visualización"></button>
-  <div class="voyage-intro" aria-hidden="true">
+  <label class="view-switch" for="view-switch">Vista <select id="view-switch" aria-label="Seleccionar versión de visualización"><option value="auto">Automática</option><option value="mobile">Móvil</option><option value="desktop">Escritorio</option></select></label>
+  <div class="voyage-intro" id="voyage-intro">
+    <button class="voyage-skip" id="voyage-skip" type="button">Saltar presentación</button>
     <div class="voyage-brand">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.07c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.49 0-1.21.43-2.2 1.14-2.98-.11-.28-.49-1.41.11-2.94 0 0 .93-.3 3.05 1.14A10.6 10.6 0 0 1 12 6.36c.94 0 1.88.13 2.76.37 2.12-1.44 3.05-1.14 3.05-1.14.6 1.53.22 2.66.11 2.94.71.78 1.14 1.77 1.14 2.98 0 4.26-2.61 5.2-5.1 5.48.4.35.76 1.02.76 2.06v2.94c0 .3.2.65.76.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
       <span>braugilabert</span>
@@ -66,24 +68,18 @@
         <h2>Mis proyectos</h2>
         <p>Juegos, aplicaciones, análisis y experimentos en abierto.</p>
       </div>
-      <div class="filters">
-        <button class="filter active" data-filter="all">Todos</button>
-        <button class="filter" data-filter="year">Último año</button>
+      <div class="section-heading featured-heading"><h2>Proyectos destacados</h2><p>Tres ideas para empezar a explorar.</p></div>
+      <div class="featured-grid" id="featured-projects"></div>
+      <div class="section-heading all-projects-heading"><h2>Todos los proyectos</h2></div>
+      <div class="project-controls">
+        <label class="project-search">Buscar proyectos<input id="project-search" type="search" placeholder="Nombre, tecnología o descripción" autocomplete="off"></label>
+        <label class="project-category">Categoría<select id="project-category"><option value="all">Todas</option><option value="apps">Aplicaciones</option><option value="games">Juegos</option><option value="data">Datos e IA</option><option value="automation">Automatización</option><option value="creative">Diseño y creatividad</option><option value="other">Otros</option></select></label>
       </div>
-              <article class="recetario-feature" aria-label="Proyecto destacado: App Recetario">
-          <div class="recetario-feature-icon" aria-hidden="true">🍳</div>
-          <div class="recetario-feature-content">
-            <span class="recetario-feature-label">PROYECTO DESTACADO</span>
-            <h3>App Recetario</h3>
-            <p>Tu espacio para consultar y organizar recetas desde el navegador.</p>
-            <div class="recetario-feature-actions">
-              <a class="recetario-feature-primary" href="/App-Recetario/">Abrir aplicación ↗</a>
-              <a class="recetario-feature-secondary" href="https://github.com/braugilabert/App-Recetario" target="_blank" rel="noopener noreferrer">Ver código en GitHub ↗</a>
-            </div>
-          </div>
-          <a class="recetario-feature-preview-link" href="/App-Recetario/" aria-label="Abrir la aplicación de recetas"><img class="recetario-feature-preview" src="assets/app-recetario-vista.png" alt="Vista de la aplicación con el buscador y la lista de entrantes" loading="lazy"></a>
-        </article>
-<div class="grid" id="repos" aria-live="polite"></div>
+      <div class="filters" aria-label="Fecha de actividad">
+        <button class="filter active" data-filter="all" aria-pressed="true">Todos</button>
+        <button class="filter" data-filter="year" aria-pressed="false">Último año</button>
+      </div>
+      <div class="grid" id="repos" aria-live="polite"></div>
       <p class="notice" id="status">Cargando proyectos desde GitHub…</p>
     </section>
   </main>
