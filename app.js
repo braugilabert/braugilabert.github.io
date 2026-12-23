@@ -15,7 +15,7 @@ const details = {
   'Data-Science-Brau-Recopilations': { description: 'Recopilación personal de materiales y recursos de ciencia de datos.', image: 'assets/data-science-resources.svg', label: 'Recursos' }
 };
 
-const hiddenRepos = new Set(['braugilabert.github.io', 'braugilabert']);
+const hiddenRepos = new Set(['braugilabert.github.io', 'braugilabert', 'App-Recetario', 'Recetario']);
 const grid = document.querySelector('#repos');
 const status = document.querySelector('#status');
 let repos = [];
@@ -38,7 +38,6 @@ const projectCategories = {
   API_Predictions: 'data', 'Data-Science-Brau-Recopilations': 'data'
 };
 const featuredProjects = [
-  { name: 'App-Recetario', title: 'App Recetario', description: 'Consulta las recetas familiares y encuentra tus platos favoritos.', image: 'assets/app-recetario-vista.png', label: 'Aplicación web', url: '/App-Recetario/', action: 'Abrir aplicación' },
   { name: 'Extinct-animals-art', title: 'Animales extintos', description: details['Extinct-animals-art'].description, image: 'assets/animales.png', label: 'Arte generativo' },
   { name: 'youtube-ai-editor', title: 'YouTube AI Editor', description: details['youtube-ai-editor'].description, image: 'assets/youtube-ai-editor.png', label: 'Inteligencia artificial', url: '#demo-youtube-ai-editor', action: 'Probar demo' }
 ];

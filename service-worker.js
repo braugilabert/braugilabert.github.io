@@ -1,4 +1,4 @@
-const CACHE_NAME = 'braugilabert-projects-v7';
+const CACHE_NAME = 'braugilabert-projects-v8';
 const APP_FILES = [
   './',
   './index.html',
@@ -22,8 +22,6 @@ const APP_FILES = [
   './assets/power-bi.svg',
   './assets/prediction-views.png',
   './assets/profile.png',
-  './assets/recetario.png',
-  './assets/app-recetario-vista.png',
   './assets/youtube-ai-editor.png',
   './assets/youtube-eda.png'
 ];
