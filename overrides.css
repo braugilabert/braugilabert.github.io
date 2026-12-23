@@ -138,3 +138,20 @@
 .l2s-dialog-continue{margin-top:8px}
 @media(max-width:900px){.l2s-products{grid-template-columns:repeat(3,minmax(0,1fr))}.l2s-header{padding:0 5%}.l2s-catalog{padding-right:5%;padding-left:5%}}
 @media(max-width:650px){.l2s-announcement{font-size:.5rem}.l2s-header{height:auto;min-height:70px;flex-wrap:wrap;padding:13px 5%}.l2s-nav{order:3;width:100%;justify-content:center;gap:25px;padding-top:5px}.l2s-header-link{font-size:.65rem}.l2s-back{margin-top:15px}.l2s-hero{grid-template-columns:1fr;margin:0 5%}.l2s-hero-copy{padding:36px 8%}.l2s-hero h1{font-size:clamp(2.8rem,13vw,4.5rem)}.l2s-hero-art{min-height:255px}.l2s-bottle{transform:translate(-50%,-50%) scale(.78)}.l2s-hero-foot{margin-top:28px}.l2s-intro{padding:55px 6%}.l2s-catalog{padding:52px 5% 62px}.l2s-catalog-heading{align-items:flex-start}.l2s-catalog-heading h2{font-size:clamp(2.4rem,11vw,3.5rem)}.l2s-count{gap:5px}.l2s-count strong{font-size:2.1rem}.l2s-count span{font-size:.45rem}.l2s-section-tabs{gap:6px;margin-top:22px}.l2s-section-tab{padding:9px 10px;font-size:.62rem}.l2s-toolbar{align-items:stretch;flex-direction:column;gap:5px}.l2s-range-tabs{gap:16px}.l2s-range-tab{font-size:.65rem}.l2s-search{min-width:0;width:100%;border-bottom:1px solid #ddd5cd}.l2s-search input{padding:11px 0}.l2s-products{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.l2s-product-art{min-height:100px}.l2s-product-meta{padding:10px 9px 0;font-size:.48rem}.l2s-product-info{padding:7px 9px 12px}.l2s-product-info h3{font-size:1.08rem}.l2s-inspiration{font-size:.6rem}.l2s-family{font-size:.57rem}.l2s-closing{padding:58px 15px}}
+
+/* Breve travesía de bienvenida. La página sigue disponible si no hay animación. */
+.voyage-intro{position:fixed;inset:0;z-index:9999;overflow:hidden;pointer-events:none;background:#c4b897 url('assets/flota.png') center/cover no-repeat;animation:voyage-dismiss .7s ease 3.6s forwards}
+.voyage-intro:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,33,40,.35),transparent 40%,rgba(24,33,40,.22))}
+.voyage-brand{position:absolute;top:clamp(20px,4vw,48px);right:clamp(20px,4vw,48px);display:flex;align-items:center;gap:10px;color:#fff;text-shadow:0 2px 8px #1c252c;font-weight:700;letter-spacing:.02em}
+.voyage-brand svg{width:30px;height:30px;filter:drop-shadow(0 2px 4px #1c252c)}
+.voyage-title{position:absolute;left:clamp(24px,6vw,90px);bottom:clamp(30px,7vw,100px);display:grid;gap:4px;color:#fff;text-shadow:0 2px 12px #25343c}
+.voyage-title span{font-size:clamp(.65rem,1.1vw,.8rem);font-weight:750;letter-spacing:.2em}
+.voyage-title strong{font:italic 700 clamp(2rem,5vw,4.5rem)/1.1 Georgia,serif}
+.voyage-ship{position:absolute;width:clamp(100px,14vw,200px);left:0;top:0;filter:drop-shadow(0 5px 5px #25343c77);animation:voyage-sail 3.5s ease-in-out both}
+@keyframes voyage-sail{from{left:85%;top:78%;transform:translate(-50%,-50%) rotate(-7deg)}to{left:17%;top:18%;transform:translate(-50%,-50%) rotate(2deg)}}
+@keyframes voyage-dismiss{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.voyage-intro{display:none}}
+
+.view-switch{position:fixed;right:18px;bottom:18px;z-index:10000;border:1px solid #879ce7;border-radius:100px;padding:10px 16px;background:#1b2038;color:#fff;box-shadow:0 4px 18px #0006;font:600 .8rem Inter,system-ui,sans-serif;cursor:pointer}
+.view-switch:hover{background:#344a91}
+html[data-view="mobile"] body{width:390px;max-width:100%;margin-inline:auto}

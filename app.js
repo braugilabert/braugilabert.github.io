@@ -369,3 +369,40 @@ if ('serviceWorker' in navigator) {
     });
   });
 }
+
+// El ancho simulado activa las mismas reglas adaptables que usa la aplicación.
+const viewSwitch = document.querySelector('#view-switch');
+const viewport = document.querySelector('meta[name="viewport"]');
+const mobileRules = document.createElement('style');
+mobileRules.id = 'simulated-mobile-rules';
+let mobileCss = '';
+for (const sheet of document.styleSheets) {
+  try {
+    for (const rule of sheet.cssRules) {
+      if (!(rule instanceof CSSMediaRule)) continue;
+      const match = rule.conditionText.match(/^\s*\(\s*max-width\s*:\s*(\d+)px\s*\)\s*$/i);
+      if (!match || Number(match[1]) < 390) continue;
+      for (const inner of rule.cssRules) {
+        if (!(inner instanceof CSSStyleRule)) continue;
+        const selectors = inner.selectorText.split(',').map(selector => `html[data-view="mobile"] ${selector.trim()}`).join(',');
+        mobileCss += `${selectors}{${inner.style.cssText}}\n`;
+      }
+    }
+  } catch (error) {
+    // Las hojas de otros orígenes pueden impedir leer sus reglas.
+  }
+}
+mobileRules.textContent = mobileCss;
+document.head.appendChild(mobileRules);
+
+let currentView = window.matchMedia('(max-width: 760px)').matches ? 'mobile' : 'desktop';
+function setView(view) {
+  currentView = view;
+  document.documentElement.dataset.view = view;
+  viewport.content = view === 'desktop' ? 'width=1280' : 'width=device-width,initial-scale=1';
+  const next = view === 'mobile' ? 'escritorio' : 'móvil';
+  viewSwitch.textContent = `Ver versión de ${next}`;
+  viewSwitch.setAttribute('aria-label', `Cambiar a la versión de ${next}`);
+}
+viewSwitch.addEventListener('click', () => setView(currentView === 'mobile' ? 'desktop' : 'mobile'));
+setView(currentView);
