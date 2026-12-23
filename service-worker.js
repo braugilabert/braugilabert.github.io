@@ -1,4 +1,4 @@
-const CACHE_NAME = 'braugilabert-projects-v3';
+const CACHE_NAME = 'braugilabert-projects-v4';
 const APP_FILES = [
   './',
   './index.html',
@@ -23,6 +23,7 @@ const APP_FILES = [
   './assets/prediction-views.png',
   './assets/profile.png',
   './assets/recetario.png',
+  './assets/app-recetario-vista.png',
   './assets/youtube-ai-editor.png',
   './assets/youtube-eda.png'
 ];
@@ -39,7 +40,7 @@ self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
       .then(keys => Promise.all(keys
-        .filter(key => key !== CACHE_NAME)
+        .filter(key => key.startsWith('braugilabert-projects-') && key !== CACHE_NAME)
         .map(key => caches.delete(key))))
       .then(() => self.clients.claim())
   );

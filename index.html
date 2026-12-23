@@ -16,6 +16,9 @@
       .recetario-feature{display:flex;gap:1.1rem;align-items:flex-start;margin:1.2rem 0;padding:1.4rem;border:1px solid #4b6090;border-radius:18px;background:linear-gradient(120deg,#202b48,#29395b);color:#fff;box-shadow:0 10px 30px #10172a24}
       .recetario-feature-icon{font-size:2.4rem;line-height:1;background:#ffffff16;border-radius:14px;padding:.8rem}
       .recetario-feature-content{min-width:0;flex:1}
+      .recetario-feature-preview{display:block;width:min(100%,240px);height:auto;border-radius:12px;border:1px solid #ffffff55;box-shadow:0 6px 20px #0003}
+      .recetario-feature-preview-link{flex:0 0 240px;max-width:100%;align-self:center}
+      @media(max-width:700px){.recetario-feature-preview-link{flex:0 1 180px}}
       .recetario-feature-label{font-size:.7rem;letter-spacing:.12em;font-weight:750;color:#a8d8ff}
       .recetario-feature h3{font-size:1.5rem;margin:.35rem 0;color:#fff}
       .recetario-feature p{margin:.4rem 0 1rem;color:#e1e8f5;line-height:1.5}
@@ -24,7 +27,7 @@
       .recetario-feature-primary{background:#a8e7d0;color:#102d2a!important}
       .recetario-feature-secondary{border:1px solid #a4b6d2;color:#fff!important}
       .recetario-feature-actions a:focus-visible{outline:3px solid #fff;outline-offset:3px}
-      @media(max-width:480px){.recetario-feature{flex-direction:column;padding:1rem}}
+      @media(max-width:600px){.recetario-feature{flex-direction:column;padding:1rem}.recetario-feature-preview-link{flex:none;align-self:center}}
     </style>
 </head>
 <body>
@@ -62,6 +65,7 @@
               <a class="recetario-feature-secondary" href="https://github.com/braugilabert/App-Recetario" target="_blank" rel="noopener noreferrer">Ver código en GitHub ↗</a>
             </div>
           </div>
+          <a class="recetario-feature-preview-link" href="/App-Recetario/" aria-label="Abrir la aplicación de recetas"><img class="recetario-feature-preview" src="assets/app-recetario-vista.png" alt="Vista de la aplicación con el buscador y la lista de entrantes" loading="lazy"></a>
         </article>
 <div class="grid" id="repos" aria-live="polite"></div>
       <p class="notice" id="status">Cargando proyectos desde GitHub…</p>
